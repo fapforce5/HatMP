@@ -27,15 +27,18 @@ phone.findMainButton = function (name) {
     }) || null;
 };
 
+//Trophy tabs. Each tab shows its trophy.st "group"; the grid holds 18 cards (3 x 6), so keep a tab at 18 or fewer.
+phone.achievementTabs = [
+    { name: "Sissy", groups: ["sissy"] },
+    { name: "Bottom", groups: ["bottom"] },
+    { name: "Top", groups: ["top"] },
+    { name: "Kink", groups: ["kink"] },
+    { name: "Story", groups: ["story"] },
+    { name: "Endings", groups: ["end"] }
+];
+
 phone.getAchievementGroups = function (index) {
-    switch (index) {
-        case 0: return ["panties", "bra"];
-        case 1: return ["oral", "anal", "vaginal"];
-        case 2: return ["fuck"];
-        case 3: return ["event", "school", "pinkroom"];
-        case 4: return ["end"];
-        default: return [];
-    }
+    return phone.achievementTabs[index] ? phone.achievementTabs[index].groups : [];
 };
 
 phone.showAchievementGroup = function (index) {
@@ -417,6 +420,9 @@ phone.drawAchievements = function () {
             return a.o - b.o;
         });
 
+    if (newAchList.length > 18)
+        console.warn("Trophy tab " + phone.charPointer + " has " + newAchList.length + " trophies; only 18 fit.");
+
     for (let i = 0; i < newAchList.length; i++)
         phone.addAchievementCard(newAchList[i], i);
 };
@@ -773,24 +779,30 @@ phone.addPurityStatLine = function (top, text) {
     });
 };
 
-phone.addAchievementTab = function (name, left, text) {
+phone.addAchievementTab = function (name, left, text, hex = "#ffffff") {
     nav.t({
         type: "zbtn",
         name: name,
         left: left,
         top: 800,
-        font: 30,
-        hex: "#ffffff",
+        font: 24,
+        hex: hex,
         text: text
     }, 9999);
 };
 
+//Tab label with progress, e.g. "Sissy 7/11". Current tab is pink, a finished tab is gold.
 phone.drawAchievementTabs = function () {
-    phone.addAchievementTab("phone_ach", 550, "Clothing");
-    phone.addAchievementTab("phone_ach1", 750, "Sex");
-    phone.addAchievementTab("phone_ach2", 950, "Events");
-    phone.addAchievementTab("phone_ach3", 1150, "Other");
-    phone.addAchievementTab("phone_ach4", 1350, "Endings");
+    $.each(phone.achievementTabs, function (i, tab) {
+        let list = trophy.st.filter(item => tab.groups.includes(item.group));
+        let earned = list.filter(item => item.ach).length;
+        let hex = "#ffffff";
+        if (list.length > 0 && earned === list.length)
+            hex = "#ffd27f";
+        if (i === phone.charPointer)
+            hex = "#ff9ee2";
+        phone.addAchievementTab("phone_ach" + (i === 0 ? "" : i), 490 + (i * 190), tab.name + " " + earned + "/" + list.length, hex);
+    });
 };
 
 phone.addAchievementCard = function (achievement, index) {
@@ -1657,6 +1669,9 @@ room9999.btnclick = function (name) {
                 break;
             case "phone_ach4":
                 phone.showAchievementGroup(4);
+                break;
+            case "phone_ach5":
+                phone.showAchievementGroup(5);
                 break;
             case "phone_ach_draw":
                 phone.drawAchievements();

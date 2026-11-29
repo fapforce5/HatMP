@@ -237,9 +237,16 @@ room176.chatcatch = function (callback) {
             //levels.mod("dom", 20);
             break;
         case "oralEnd":
-            gv.mod("sissySchoolClassDays", 1);
-            char.settime(17, 15);
-            char.room(0);
+            if (gv.get("sissySchoolClass") === "oral101" && levels.get("oral").l > 2) {
+                sissy.passclass(false);
+                char.settime(17, 15);
+                char.room(0);
+            }
+            else {
+                gv.mod("sissySchoolClassDays", 1);
+                char.settime(17, 15);
+                char.room(0);
+            }
             break;
         case "oralEndPass":
             sissy.passclass(true);
