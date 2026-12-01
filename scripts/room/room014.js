@@ -755,7 +755,7 @@ room14.btnclick = function (name) {
         case "confess_fight":
             nav.killall();
             nav.bg("14_motherRoom/confess_fight.jpg");
-            quickFight.init(30, sc.n("bigguy"), "confess_fight_win", "confess_bitch", "confess_bitch", 14);
+            quickFight.init(Math.round(levels.get("strength").l * gv.get("maxenergy") / 100) + 80, sc.n("bigguy"), "confess_bitch", "confess_bitch", "confess_bitch", 14);
             break;
         case "confess_bitch":
             nav.killall();
@@ -1300,15 +1300,17 @@ room14.chatcatch = function (callback) {
             sc.select("confess_bitch", "14_motherRoom/icon_bitch.png", 1);
             break;
         case "confess4":
-            nav.bg("14_motherRoom/14_motherRoomNightLight.jpg");
+            nav.bg("14_motherRoom/bigguy_40.jpg");
             g.internal = 41;
             nav.next("confess4");
             break;
         case "confess5":
+            nav.kill();
             nav.bg("16_livingRoom/16_downStairsNight.jpg");
             break;
         case "confess_end":
             sc.completeMissionTaskAll("bigguy", "sissy", 4);
+            sc.completeMission("bigguy", "sissy", true);
             sc.completeMissionTaskAll("bigguy", "rent", 2);
             char.room(16);
             break;
@@ -2881,7 +2883,7 @@ room14.chat = function (chatID) {
                 speaker: "landlord",
                 text: "Aaa stop! Don't...",
                 button: [
-                    { chatID: 176, text: "[Turn around]", callback: "" },
+                    { chatID: 176, text: "[Turn around]", callback: "confess2" },
                 ]
             },
             {

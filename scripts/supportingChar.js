@@ -439,7 +439,6 @@ sc.init = function () {
                             { id: 2, txt: "I drink your milk! ", show: true, mStatus: 0, roomId: 26 },
                             { id: 3, txt: "My man! ", show: true, mStatus: 0, roomId: 26 },
                             { id: 4, txt: "Clean up duty", show: true, mStatus: 0, roomId: 10 },
-                            { id: 5, txt: "You're such my bitch. ", show: true, mStatus: 0, roomId: 26 },
                         ]
                 },
                 {
@@ -727,7 +726,7 @@ sc.init = function () {
                             { id: 0, txt: "Hypno 1: Touch myself", show: true, mStatus: 0, roomId: 301 },
                             { id: 1, txt: "Hypno 2: Makeup ", show: true, mStatus: 0, roomId: 301 },
                             { id: 2, txt: "Hypno 3: Dresses are pretty", show: true, mStatus: 0, roomId: 301 },
-                            { id: 3, txt: "Hypno 4: Blonde have more fun", show: true, mStatus: 0, roomId: 301 },
+                            { id: 3, txt: "Hypno 4: Blondes have more fun", show: true, mStatus: 0, roomId: 301 },
                             { id: 4, txt: "Hypno 5: Dumb is sexy", show: true, mStatus: 0, roomId: 301 },
                             { id: 5, txt: "Hypno 6: Tits. Bigger is Better", show: true, mStatus: 0, roomId: 301 },
                             { id: 6, txt: "Break that Hymen and fill that belly.", show: true, mStatus: 0, roomId: 301 },
@@ -743,7 +742,7 @@ sc.init = function () {
                         [
                             { id: 0, txt: "Last night!", show: true, mStatus: 0, roomId: 301 },
                             { id: 1, txt: "Drake", show: true, mStatus: 0, roomId: 301 },
-                            { id: 2, txt: "TBD", show: true, mStatus: 0, roomId: 301 },
+                            { id: 2, txt: "TBD", show: false, mStatus: 0, roomId: 301 },
                         ]
                 },
                 {
@@ -825,7 +824,7 @@ sc.init = function () {
                 {
                     missionName: "doorman", mStatus: 0, title: "Doorman", desc: "A little molestation and a big dick", task:
                         [
-                            { id: 0, txt: "You can enter the building as a girl.", show: true, mStatus: 0, roomId: 650 },
+                            { id: 0, txt: "You can enter the building as a girl.", show: true, mStatus: 0, roomId: 50 },
                         ]
                 },
             ]
@@ -1042,7 +1041,7 @@ sc.init = function () {
                     missionName: "*missy", mStatus: 0, title: "Save Missy", desc: "What you need to do ", task:
                         [
                             { id: 0, txt: "Met at Missy's", show: true, mStatus: 0, roomId: 203 },
-                            { id: 1, txt: "Get More information from the Forest Queen", show: true, mStatus: 0, roomId: 477 },
+                            { id: 1, txt: "Get more information from the Forest Queen", show: true, mStatus: 0, roomId: 477 },
                             { id: 2, txt: "Bring the letter from the Forest Queen", show: true, mStatus: 0, roomId: 203 },
                             { id: 3, txt: "Ask each person on the list if they have the code", show: true, mStatus: 0, roomId: 0 },
                             { id: 4, txt: "Report back to Missy's Dective Agency", show: true, mStatus: 0, roomId: 203 },
@@ -1152,12 +1151,6 @@ sc.init = function () {
                         ]
                 },
                 {
-                    missionName: "cult", mStatus: 0, title: "Cult", desc: "The panties?", task:
-                        [
-                            { id: 0, txt: "Have you brought me the panties?", show: true, mStatus: 0, roomId: 950 },
-                        ]
-                },
-                {
                     missionName: "*panties", mStatus: 0, title: "Panties", desc: "Bring me their panties!", task:
                         [
                             { id: 0, txt: "Break into his office at night", show: true, mStatus: 0, roomId: 250 },
@@ -1200,7 +1193,7 @@ sc.init = function () {
                 {
                     missionName: "*gf", mStatus: 0, title: "Girlfriend", desc: "I think I'm in love", task:
                         [
-                            { id: 0, txt: "Confesses his love your you", show: true, mStatus: 0, roomId: 725 },
+                            { id: 0, txt: "Confesses his love to you", show: true, mStatus: 0, roomId: 725 },
                         ]
                 },
             ]
@@ -1495,6 +1488,15 @@ sc.init = function () {
                     missionName: "kidnap", mStatus: 0, title: "Slave", desc: "A sissy's place is on her knees.", task:
                         [
                             { id: 0, txt: "Taken by the cult", show: true, mStatus: 0, roomId: 950 },
+                            { id: 1, txt: "Made your first offering", show: true, mStatus: 0, roomId: 950 },
+                            { id: 2, txt: "First Milking", show: true, mStatus: 0, roomId: 950 },
+                            { id: 3, txt: "Clean the cultist", show: true, mStatus: 0, roomId: 950 },
+                            { id: 4, txt: "Sweep the hallway", show: true, mStatus: 0, roomId: 950 },
+                            { id: 5, txt: "Kissing Booth", show: true, mStatus: 0, roomId: 950 },
+                            { id: 6, txt: "Toilet", show: true, mStatus: 0, roomId: 950 },
+                            { id: 7, txt: "Delivery", show: true, mStatus: 0, roomId: 950 },
+                            { id: 8, txt: "Cell door BJ", show: true, mStatus: 0, roomId: 950 },
+                            { id: 9, txt: "Escape", show: true, mStatus: 0, roomId: 950 },
                         ]
                 },
             ]
@@ -1538,7 +1540,7 @@ sc.init = function () {
                     missionName: "confession", mStatus: 0, title: "confession", desc: "Free yourself of sin", task:
                         [
                             { id: 0, txt: "First day", show: true, mStatus: 0, roomId: 775 },
-                            { id: 1, txt: "Masterbate", show: true, mStatus: 0, roomId: 775 },
+                            { id: 1, txt: "Masturbate", show: true, mStatus: 0, roomId: 775 },
                             { id: 2, txt: "Peeked", show: true, mStatus: 0, roomId: 775 },
                             { id: 3, txt: "New Job", show: true, mStatus: 0, roomId: 775 },
                             { id: 4, txt: "Inserted my finger in my butthole", show: true, mStatus: 0, roomId: 775 },
@@ -2088,7 +2090,7 @@ sc.levelName = function (charIndex) {
                 case -1: return "Enemies";
                 case 0: return "Gain trust";
                 case 1: return "Keep going";
-                case 2: return "Almsot there";
+                case 2: return "Almost there";
                 case 3: return "Complete";
                 default: return "Friends";
             }
@@ -2300,7 +2302,7 @@ sc.completeAllUnstartedMissionAndTasks = function (name, missionName, success) {
 
 sc.completeMissionTopLevelOnly = function (name, missionName) {
     let ind = sc.getMission(name, missionName);
-    if (sc.charMission[ind.i].mission[ind.j] > 99)
+    if (sc.charMission[ind.i].mission[ind.j].mStatus > 99)
         return;
     let total = 0;
     let completedSuccess = 0;

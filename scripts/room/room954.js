@@ -277,7 +277,6 @@ room954.chatcatch = function (callback) {
             sc.completeMissionTopLevelOnly("molly", "happy");
             sc.completeMissionTopLevelOnly("molly", "mad");
             sc.completeMissionTopLevelOnly("jeffery", "work");
-            sc.completeMissionTopLevelOnly("jeffery", "cult");
             sc.completeMissionTopLevelOnly("orchid", "slut");
             sc.completeMissionTopLevelOnly("river", "bully");
             sc.completeMissionTopLevelOnly("tina", "cat");
@@ -309,7 +308,8 @@ room954.chatcatch = function (callback) {
             sc.completeMissionTopLevelOnly("daria", "cult");
             sc.completeMissionTopLevelOnly("bodhi", "cult");
             sc.completeMissionTopLevelOnly("bodhi", "escape");
-
+            sc.completeMissionTask("cult", "kidnap", 9);
+            sc.completeMission("cult", "kidnap");
             missy.set("activeCase", -1);
             missy.set("activeCaseComplete", 0);
             missy.set("reusableCaseCounter", 0);

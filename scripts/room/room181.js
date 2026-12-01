@@ -128,6 +128,7 @@ room181.chatcatch = function (callback) {
             break;
         case "b203_23":
             levels.anal(7);
+            trophy.add(25);
             sissy.passclass(true);
             break;
         case "b203_7Nolike":
@@ -321,7 +322,7 @@ room181.chat = function (chatID) {
         {
             chatID: 13,
             speaker: "cecilia",
-            text: "Did we just become best friends? Because I'm totally going to eat that bussy! It's just so pink and and right " +
+            text: "Did we just become best friends? Because I'm totally going to eat that bussy! It's just so pink and right " +
                 "there! I'm sorry I can't help myself! ",
             button: [
                 { chatID: 14, text: "huh?", callback: "bondage101_7" }
@@ -425,7 +426,7 @@ room181.chat = function (chatID) {
             chatID: 25,
             speaker: "cecilia",
             text: "She was so mad! I would've taken his dick at my desk, but that security guard stares at me all day. Gives me " +
-                "the creeps. I tried to blow him, but he slapped me and said I wasn't worthy. So I snuck him in her office.. and " +
+                "the creeps. I tried to blow him, but he slapped me and said I wasn't worthy. So I snuck him in her office... and " +
                 "now we're here. ",
             button: [
                 { chatID: -1, text: "Yep. Now we're here.", callback: "bondage101_11" },
@@ -887,7 +888,7 @@ room181.chat = function (chatID) {
                 "to do it every Tuesday and Thursday if you want to come back. Just do me a favor " +
                 "and don't tell ##ralph##. ",
             button: [
-                { chatID: -1, text: "[Return home - also future pony races in development]", callback: "b203_23" },
+                { chatID: -1, text: "[Return home]", callback: "b203_23" },
             ]
         },
         {

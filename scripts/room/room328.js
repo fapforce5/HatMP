@@ -62,6 +62,7 @@ room328.main = function () {
         cl.c.nipplering = null;
         cl.nude();
         sc.startMission("rachel", "ranch");
+        sc.completeMissionTask("rachel", "ranch", 0);
         room328.btnclick("meadow");
         nav.button({
             "type": "img",

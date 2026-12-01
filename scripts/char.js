@@ -581,6 +581,9 @@ char.setMenuPanel = function (panel, override) {
         $(selector).show();
     else if (!wasVisible)
         $(selector).toggle();
+    //refresh the stats panel when it opens so the ability point text fits its box
+    if (panel === "graph" && $(selector).is(":visible"))
+        sstat.makeGraph();
     return true;
 };
 
@@ -820,7 +823,7 @@ char.map = function () {
                     var newRatio = 45 / g.roomMap[i].height;
                     char.addMapImage("./images/room/" + g.roomMap[i].img, g.roomMap[i].height * newRatio, g.roomMap[i].width * newRatio, ttop, 10);
                     $('#room_left_map').append(char.getMapDayNightIcons(g.roomMap[i], ttop));
-                    char.addMapText(100, ttop, g.roomMap[i].display, "#fff");
+                    char.addMapText(100, ttop, sc.replace(g.roomMap[i].display), "#fff");
                     ttop += 50;
                 }
             }
@@ -1046,7 +1049,7 @@ menu.makeSaves = function () {
         });
     });
     menu.buildSaveState();
-    g.pastSaves.push({ name: g.getRooms(g.roomID).name, data: menu.save(" ", false) });
+    g.pastSaves.push({ name: sc.replace(g.getRooms(g.roomID).name), data: menu.save(" ", false) });
     if (g.pastSaves.length > 20)
         g.pastSaves.splice(0, 1);
 };
@@ -1073,7 +1076,7 @@ menu.save = function (cookieName, saveToCookie) {
         var saveName;
         $.each(g.rooms, function (i, v) {
             if (v.roomID === g.roomID) {
-                thisRoom = v.name;
+                thisRoom = sc.replace(v.name);
                 return false;
             }
         });
@@ -1238,6 +1241,7 @@ char.finishLoadedState = function (saveVersion, options) {
 
     cl.display();
     sstat.makeGraph();
+    g.applyAlignment();
     char.room(g.roomID);
     char.menu();
 

@@ -2085,9 +2085,10 @@ cl.shave = function () {
     cl.display();
 };
 
+cl.noDickDress = ["pleo", "pls"];
+
 cl.noDickPants = function () {
-    let noDickDressx = ["pleo", "pls"]
-    if (noDickDressx.includes(cl.c.dress))
+    if (cl.noDickDress.includes(cl.c.dress))
         return true;
     if (cl.c.pants === null)
         return false;
@@ -2416,13 +2417,12 @@ cl.display = function () {
             cl.c.shirt = null;
             cl.c.pants = null;
             cl.c.swimsuit = null;
-            let nodickdress = ["pleo", "pls"];
             cl.subDisplay("char-shirt", null);
             cl.subDisplay("char-pants", null);
             
             $.each(cl.dressTop, function (i, v) {
                 if (v.name === cl.c.dress && v.chest === cl.c.chest) {
-                    if (nodickdress.includes(cl.c.dress)) {
+                    if (cl.noDickDress.includes(cl.c.dress)) {
                         let dressimg = v.image;
                         if (cl.c.cock !== 5) {
                             let dressdot = dressimg.lastIndexOf(".");

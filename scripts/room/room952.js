@@ -21,7 +21,7 @@ room952.main = function() {
             "top": 445,
             "width": 173,
             "height": 243,
-            "title": "Attempt and escape",
+            "title": "Attempt an escape",
             "image": "952_hallway/escape.png"
         }];
     }
@@ -65,7 +65,7 @@ room952.main = function() {
             "top": 445,
             "width": 173,
             "height": 243,
-            "title": "Attempt and escape",
+            "title": "Attempt an escape",
             "image": "952_hallway/escape.png"
         });
         nav.drawButton("1001_rand/turnaround.png", "turnaround", 952);
@@ -253,8 +253,8 @@ room952.btnclick = function (name) {
                     future.add("ralphPole", 3);
                     chat(21 , 952);
                     break;
-                case 4:
-                    if (future.get("ralphPole") > -1) {
+                default:
+                    if (future.get("ralphPole") > -1 || sc.getMissionTask("ralph", "cult", 4).complete) {
                         chat(20, 952);
                     }
                     else {

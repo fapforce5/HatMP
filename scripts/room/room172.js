@@ -28,6 +28,8 @@ room172.btnclick = function (name) {
                 chat(0, 172);
             }
             else {
+                sc.completeMissionTask("black", "punish", 1);
+                sc.completeMission("black", "punish", true);
                 chat(57, 172);
             }
             break;

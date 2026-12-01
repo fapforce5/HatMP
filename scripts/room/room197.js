@@ -28,6 +28,7 @@ room197.main = function () {
             if (selected.n === "anal")
                 nav.bg("197_sub/anal0.jpg");
             chat(selected.chatid, 197);
+            return;
         }
         switch (g.rand(0, 4)) {
             case 0: nav.bg("197_sub/anal0.jpg"); chat(28, 197); break;

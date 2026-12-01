@@ -143,7 +143,7 @@ room401.main = function () {
             var spankyInv = ["e", "g", "n"];
             if (sc.getMissionTask("spanky", "shop", 1).complete)
                 spankyInv.push("h");
-            if (sc.getMission("spanky", "hypno").inProgress)
+            if (sc.getMission("spanky", "hypno").inProgress || sc.getMission("spanky", "hypno").success)
                 spankyInv.push("y");
             if (sc.getMissionTask("spanky", "hypno", 2).success) {
                 priceMult = 3;

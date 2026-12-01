@@ -235,7 +235,7 @@ zcl.displayMain = function (top, left, ratio, spec, dback, tag = "zzz-clothing-k
             $.each(cl.dressTop, function (i, v) {
                 if (v.name === cl.c.dress && v.chest === cl.c.chest) {
                     let dressimg = v.image;
-                    if (cl.c.cock !== 5) {
+                    if (cl.c.cock !== 5 && cl.noDickDress.includes(cl.c.dress)) {
                         let dressdot = dressimg.lastIndexOf(".");
                         dressimg = dressimg.substring(0, dressdot) + "_c" + dressimg.substring(dressdot);
                     }

@@ -491,6 +491,7 @@ room301.chatcatch = function (callback) {
             break;
         case "hypno0":
             if (inv.has("hypno1")) {
+                sc.completeMissionTask("spanky", "hypno", 0);
                 nav.bg("301_living/moviebg.jpg");
                 nav.button({
                     "type": "btn",
@@ -790,12 +791,14 @@ room301.chatcatch = function (callback) {
             sc.completeMissionTask("envy", "hypno", 8);
             sc.completeMissionTask("spanky", "hypno", 1);
             sc.completeMissionTask("spanky", "hypno", 2, false);
+            sc.completeMission("spanky", "hypno", true);
             char.room(0);
             break;
         case "step13end":
             sc.completeMissionTask("envy", "hypno", 8);
             sc.completeMissionTask("spanky", "hypno", 1);
             sc.completeMissionTask("spanky", "hypno", 2, false);
+            sc.completeMission("spanky", "hypno", true);
             levels.gotbj("f", "envy");
             char.room(0);
             break;

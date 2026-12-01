@@ -781,7 +781,7 @@ room502.chat = function (chatID) {
             {
                 chatID: 36,
                 speaker: "stormy",
-                text: "I love you way you lust after us. ",
+                text: "I love the way you lust after us. ",
                 button: [
                     { chatID: 37, text: "...", callback: "" }
                 ]
@@ -813,8 +813,8 @@ room502.chat = function (chatID) {
             {
                 chatID: 40,
                 speaker: "stormy",
-                text: "Does our little cuck want a taste? I'll be you do. You can smell the sex coming from my pussy can't you. " + 
-                    "just reach your tongue out and have a taste. ",
+                text: "Does our little cuck want a taste? I'll bet you do. You can smell the sex coming from my pussy can't you? " + 
+                    "Just reach your tongue out and have a taste. ",
                 button: [
                     { chatID: 41, text: "[Try to lick her pussy]", callback: "s13" }
                 ]

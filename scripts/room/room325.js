@@ -19,7 +19,8 @@ room325.main = function () {
             "height": 961,
             "image": "325_farm/kinsey.webp"
         }, 325);
-        if (taskGetStep("kinsey", "*post") < 1) {
+        if (sc.taskGetStep("kinsey", "*post") < 1) {
+            sc.completeMissionTask("kinsey", "*post", 0);
             chat(53, 325);
         }
         else {

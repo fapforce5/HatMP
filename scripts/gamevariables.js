@@ -68,6 +68,10 @@ gv.init = function () {
         { n: "difficulty", t: 1, q: "int" }, //0: easy, 1: normal, 2: hard
         { n: "clock24", t: "12", q: "string" },
         { n: "cheatMode", t: false, q: "bool" },
+        { n: "showAbilityPoints", t: false, q: "bool" }, //settings page 2: points line under Abilities in the stats sidebar
+        { n: "showBarPercent", t: false, q: "bool" }, //settings page 2: % inside the Abilities bars
+        { n: "gameAlign", t: "left", q: "string" }, //settings page 2: "left" or "right" - where the game sits on screens wider than 16:9
+        { n: "sortOrder", t: "importance", q: "string" }, //phone character screen: "importance" (sc.char order) or "alpha" (by display name)
         { n: "transformation", t: "voluntary", q: "string" }, //voluntary, voluntaryoff, forced
         { n: "pronouns", t: "a", q: "string" },
         { n: "breastSelect", t: 2, q: "int" },
@@ -517,7 +521,7 @@ gv.init = function () {
         { id: 10, pID: [3, 4, 5, 6, 7, 8, 9, 29], icon: "test1", x: 0, y: 3, name: "Sissy mid-term", description: "Show your progress!", ach: false, active: true, room: 182 },
 
         { id: 11, pID: [10], icon: "anal210", x: 5, y: 4, name: "Anal 210", description: "Find your bussy p-spot", ach: false, active: false },
-        { id: 12, pID: [10], icon: "anal212", x: 3, y: 4, name: "Anal 312", description: "Experaince the joy of being filled", ach: false, active: true, room: 175 },
+        { id: 12, pID: [10], icon: "anal212", x: 3, y: 4, name: "Anal 312", description: "Experience the joy of being filled", ach: false, active: true, room: 175 },
         { id: 13, pID: [10], icon: "chastity201", x: 6, y: 4, name: "Chastity 302", description: "Smaller chastity, smaller clitty", ach: false, active: true, room: 177 },
         { id: 14, pID: [10], icon: "enema205", x: 2, y: 4, name: "Enema 305", description: "A clean bussy makes everyone happy", ach: false, active: true, room: 180 },
         { id: 15, pID: [10], icon: "fem201", x: 0, y: 4, name: "Feminization 301", description: "Introduction to hormones", ach: false, active: true, room: 180 },
@@ -2203,7 +2207,7 @@ gv.save = function () {
     
     for (i = 0; i < weekly.st.length; i++) {
         if (weekly.st[i].t)
-            retArray.daily.push(weekly.st[i].n);
+            retArray.weekly.push(weekly.st[i].n);
     }
     //save by index
     for (i = 0; i < levels.st.length; i++) {
@@ -2270,6 +2274,15 @@ gv.load = function (rma, saveVersion) {
     //        { n: "chloe", t: false },
 
     daily.st = rma.daily.slice();
+
+    //older saves stored weekly flags in the daily list; move them back to weekly
+    for (let dIdx = daily.st.length - 1; dIdx >= 0; dIdx--) {
+        let wIdx = weekly.i(daily.st[dIdx]);
+        if (wIdx > -1) {
+            weekly.st[wIdx].t = true;
+            daily.st.splice(dIdx, 1);
+        }
+    }
 
     if (typeof rma.weekly !== 'undefined') {
         for (i = 0; i < rma.weekly.length; i++) {

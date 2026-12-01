@@ -160,6 +160,7 @@ room154.chatcatch = function (callback) {
             nav.bg("154_diningRoom/" + callback + "_" + gender.pronoun("m") + ".webp"); 
             break;
         case "jonesFinish":
+            sc.completeMission("bitch", "bitch", true);
             char.settime(23, 0);
             char.addtime(157);
             cl.undo();

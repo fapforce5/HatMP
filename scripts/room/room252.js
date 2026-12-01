@@ -83,6 +83,7 @@ room252.btnclick = function (name) {
             g.internal.pointer++;
             if (g.internal.pointer > 2) {
                 gv.mod("energy", -75);
+                sc.completeMissionTask("jeffery", "work", 0);
                 g.pass = "finishWork";
                 char.room(251);
                 return;

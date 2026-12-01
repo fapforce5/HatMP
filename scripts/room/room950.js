@@ -44,10 +44,12 @@ room950.main = function () {
         }
         if (cultRank === "Cum Supplier") {
             nav.bg("950_cell/work0.jpg");
+            sc.completeMissionTask("cult", "kidnap", 1);
             chat(47, 950);
             return;
         }
         else if (cultRank === "Sissy?") {
+            sc.completeMissionTask("cult", "kidnap", 2);
             nav.bg("950_cell/work0.jpg");
             chat(91, 950);
             return;
@@ -307,7 +309,7 @@ room950.btnclick = function (name) {
                 "color": "red",
                 "maxVal": 1000,
                 "val": cult950x,
-                "title": "Rank: " + gv.get("cultRank") + " [Level: " + cult950.l + "] Days till Chaple: " + ((5 - g.dt.getDay() + 7) % 7)
+                "title": "Rank: " + gv.get("cultRank") + " [Level: " + cult950.l + "] Days till Chapel: " + ((5 - g.dt.getDay() + 7) % 7)
             }, 322);
 
             if (cultbrick > 0 && cultbrick < 100) {
@@ -655,6 +657,7 @@ room950.btnclick = function (name) {
             break;
         case "icon_cultclean":
             g.pass = "clean";
+            sc.completeMissionTask("cult", "kidnap", 3);
             char.room(957);
             break;
         case "icon_cultsweep":
@@ -662,6 +665,7 @@ room950.btnclick = function (name) {
                 chat(23, 950);
             }
             else {
+                sc.completeMissionTask("cult", "kidnap", 4);
                 g.pass = "sweep";
                 char.room(957);
             }
@@ -670,6 +674,7 @@ room950.btnclick = function (name) {
             if (sc.getLevel("cult") < 3)
                 chat(127, 950);
             else {
+                sc.completeMissionTask("cult", "kidnap", 5);
                 g.pass = "kissingbooth";
                 char.room(957);
             }
@@ -688,6 +693,7 @@ room950.btnclick = function (name) {
                 cl.c.panties = "missy";
                 cl.display();
                 g.map = null;
+                sc.completeMissionTask("cult", "kidnap", 7);
                 nav.bg("950_cell/panties.webp");
                 chat(95, 950);
             }
@@ -696,6 +702,7 @@ room950.btnclick = function (name) {
             if (sc.getLevel("cult") < 4)
                 chat(24, 950);
             else {
+                sc.completeMissionTask("cult", "kidnap", 6);
                 g.pass = "toilet";
                 char.room(957);
             }
@@ -1070,6 +1077,7 @@ room950.chatcatch = function (callback) {
         case "door_bj0":
             nav.modbutton("celldoor", "950_cell/door_bj0.webp", null, null);
             g.internal = 1;
+            sc.completeMissionTask("cult", "kidnap", 8);
             nav.next("door_bj");
             break;
         case "door_girlcan":

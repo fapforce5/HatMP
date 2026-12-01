@@ -147,6 +147,7 @@ room7.main = function () {
                         chat(999, 7);
                     break;
                 case 3:
+                case 4:
                     nav.bg("7_mainCharRoomAlt/bigguy1.jpg");
                     chat(57, 7);
                     break;
@@ -188,7 +189,7 @@ room7.btnclick = function (name) {
             var chastx = [7, 8, 10, 12, 13];
             var cx = "";
             if (chastx.includes(g.internal) && cl.c.chastity !== null)
-                c = "_c";
+                cx = "_c";
             nav.bg("7_mainCharRoomAlt/bigguy" + g.internal + cx + ".jpg");
             
             if (g.internal === 14) {
@@ -254,7 +255,7 @@ room7.btnclick = function (name) {
             var chastx1 = [7, 8, 10, 12, 13];
             var cx1 = "";
             if (chastx1.includes(g.internal) && cl.c.chastity !== null)
-                c = "_c";
+                cx1 = "_c";
             nav.bg("7_mainCharRoomAlt/bigguy" + g.internal + cx1 + ".jpg");
 
             if (g.internal === 14) {

@@ -185,6 +185,7 @@ room875.chatcatch = function (callback) {
             char.room(0);
             break;
         case "practice":
+            sc.completeMissionTask("candy", "cheer", 0);
             var cheerLevel = levels.get("cheer").l;
             if (cheerLevel < 3) {
                 g.internal = cl.hasoutfit("workout");
@@ -277,6 +278,8 @@ room875.chatcatch = function (callback) {
             nav.bg("875_entrance/" + callback + ".jpg");
             break;
         case "cheer1_13x":
+            sc.completeMissionTask("stacy", "cheer", 5);
+            sc.completeMissionTask("stacy", "cheer", 6);
             gv.mod("fame", 30);
             levels.set("cheer", 100, 8);
             char.settime(17, 12);

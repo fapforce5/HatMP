@@ -128,6 +128,38 @@ phone.handleSettingsAction = function (name) {
         return true;
     }
 
+    //Settings page 2 (Points / Percentage); Next Page / Previous Page switch pages
+    if (name === "phone_setting_next") {
+        phone.settings2();
+        return true;
+    }
+
+    if (name === "phone_setting_prev") {
+        phone.settings();
+        return true;
+    }
+
+    if (name === "phone_setting_points_on" || name === "phone_setting_points_off") {
+        gv.set("showAbilityPoints", name === "phone_setting_points_on");
+        sstat.makeGraph();
+        phone.settings2();
+        return true;
+    }
+
+    if (name === "phone_setting_percent_on" || name === "phone_setting_percent_off") {
+        gv.set("showBarPercent", name === "phone_setting_percent_on");
+        sstat.makeGraph();
+        phone.settings2();
+        return true;
+    }
+
+    if (name === "phone_setting_align_on" || name === "phone_setting_align_off") {
+        gv.set("gameAlign", name === "phone_setting_align_on" ? "left" : "right");
+        g.applyAlignment();
+        phone.settings2();
+        return true;
+    }
+
     if (name === "phone_setting_m" || name === "phone_setting_f" || name === "phone_setting_a") {
         gv.set("pronouns", name.replace("phone_setting_", ""));
         phone.settings();
@@ -215,7 +247,7 @@ phone.handlePrefixAction = function (name) {
         let taskcounter = 0;
         for (i = 0; i < sc.charMission[ch.i].mission[ch.j].task.length; i++) {
             if (sc.charMission[ch.i].mission[ch.j].task[i].show) {
-                roomList = " @: " + (g.getRooms(sc.charMission[ch.i].mission[ch.j].task[i].roomId).name ?? "");
+                roomList = " @: " + sc.replace(g.getRooms(sc.charMission[ch.i].mission[ch.j].task[i].roomId).name ?? "");
                 var tcolor = "#ffffff";
                 var mstatus;
                 switch (sc.mStatus(sc.charMission[ch.i].mission[ch.j].task[i].mStatus)) {
@@ -888,7 +920,72 @@ phone.settings = function () {
             "image": "999_phone/" + v.i + "_" + (v.active ? "active" : "inactive") + ".png",
         }, 9999);
     });
-}
+    phone.settingsLabels(["Difficulty", "Clock", "Encounters", "Transformations", "Identity"]);
+    phone.settingsPageButton("phone_setting_next", "999_phone/settings_next.png");
+};
+
+//Row labels next to the settings icons (rows 125 apart, matching the buttons)
+phone.settingsLabels = function (labels) {
+    $.each(labels, function (row, text) {
+        nav.t({
+            type: "zimg",
+            name: "phone_settinglabel",
+            "left": 610,
+            "top": 228 + (row * 125),
+            font: 30,
+            hex: "#ffffff",
+            text: text
+        }, 9999);
+    });
+};
+
+//Next Page / Previous Page button, right-justified on the "Settings" line at the bottom of the panel
+phone.settingsPageButton = function (name, image) {
+    nav.button({
+        "type": "zbtn",
+        "name": name,
+        "left": 1401,
+        "top": 875,
+        "width": 200,
+        "height": 50,
+        "image": image,
+    }, 9999);
+};
+
+//Settings page 2: same layout as page 1 (rows 125 apart from 220, buttons 200 x 50 from 925)
+phone.settings2 = function () {
+    phone.clear(false);
+    phone.showPanel("999_phone/settingbg2.png");
+    phone.settingsToggle(0, "points", "d_on_300", "d_off_300", gv.get("showAbilityPoints"));
+    phone.settingsToggle(1, "percent", "d_on_300", "d_off_300", gv.get("showBarPercent"));
+    phone.settingsToggle(2, "align", "d_left_300", "d_right_300", gv.get("gameAlign") !== "right");
+    phone.settingsLabels(["Points", "Percentage", "Alignment"]);
+    phone.settingsPageButton("phone_setting_prev", "999_phone/settings_prev.png");
+};
+
+//Two-button toggle on a settings row (300 x 50 each, from 925). firstOn = the left button is the selected one.
+//Buttons are named phone_setting_<key>_on (left) and phone_setting_<key>_off (right).
+phone.settingsToggle = function (row, key, leftImg, rightImg, firstOn) {
+    var top = 220 + (row * 125);
+    nav.button({
+        "type": "zbtn",
+        "name": "phone_setting_" + key + "_on",
+        "left": 925,
+        "top": top,
+        "width": 300,
+        "height": 50,
+        "image": "999_phone/" + leftImg + "_" + (firstOn ? "active" : "inactive") + ".png",
+    }, 9999);
+    nav.button({
+        "type": "zbtn",
+        "name": "phone_setting_" + key + "_off",
+        "left": 1225,
+        "top": top,
+        "width": 300,
+        "height": 50,
+        "image": "999_phone/" + rightImg + "_" + (firstOn ? "inactive" : "active") + ".png",
+    }, 9999);
+};
 
 phone.pictures = function () {
     phone.clear(false);
@@ -915,20 +1012,28 @@ phone.characters = function () {
     phone.clear(false);
     phone.showPanel("999_phone/rel_bg.jpg");
     
+    let alpha = gv.get("sortOrder") === "alpha";
+    let shown = sc.char.filter(c => c.show);
+    if (alpha)
+        shown.sort((a, b) => a.display.localeCompare(b.display));
+
     let j = 0;
-    let i;
-    let showCharcterCounter = 0;
-    for (i = 0; i < sc.char.length; i++) {
-        if (sc.char[i].show) {
-            if (showCharcterCounter >= phone.charPointer && j < 18) {
-                phone.addCharacterCard(sc.char[i], Math.floor(j / 6), j % 6);
-                j++;
-            }
-            showCharcterCounter++;
-        }
+    for (let i = phone.charPointer; i < shown.length && j < 18; i++) {
+        phone.addCharacterCard(shown[i], Math.floor(j / 6), j % 6);
+        j++;
     }
     let prevexists = phone.charPointer > 0;
     let nextexist = j > 17;
+
+    nav.button({
+        "type": "zbtn",
+        "name": alpha ? "phone_rel_sort_importance" : "phone_rel_sort_alpha",
+        "left": 960,
+        "top": 880,
+        "width": 300,
+        "height": 50,
+        "image": "999_phone/" + (alpha ? "sort_importance" : "sort_alpha") + ".png",
+    }, 9999);
     nav.button({
         "type": prevexists ? "zbtn" :"zimg",
         "name": "phone_rel_prev",
@@ -1107,7 +1212,7 @@ phone.characterSelect = function (name) {
                 "top": 180,
                 font: 30,
                 hex: "#ffffff",
-                text: "To unlock and grow you must prove to Missy you deserve it. Keep working. "
+                text: "Earn Missy's approval to unlock and grow."
             }, 9999);
         }
         else {
@@ -1130,7 +1235,7 @@ phone.characterSelect = function (name) {
 
         if (gv.get("cultEscape") === null) {
             if (!sissy.st[17].ach)
-                sissySchoolInvite = g.linebreak("You haven't proven yourself worth of attending the sissy school. Easiest way is to go to work and complete the cases. ", 50);
+                sissySchoolInvite = g.linebreak("You haven't proven yourself worthy of attending the sissy school. Easiest way is to go to work and complete the cases. ", 50);
             else if (sissy.st[21].ach)
                 sissySchoolInvite = g.linebreak("Congratulations on passing and proving yourself a true sissy! You can visit the school for additional training. Just take the elevator. ", 50);
 
@@ -1187,7 +1292,7 @@ phone.characterSelect = function (name) {
                         "Days left: " + future.get("sissyfinal") + "<br/>" +
                         "1. Friday Night: Strip at the strip club<br/>" +
                         "2. Saturday Night: Visit the Pink Room at Missy's<br/> &nbsp;&nbsp;&nbsp;&nbsp; before " + nav.convertTime(18, 0) + "<br/>" +
-                        "3. At the fast food restaurant get a boy's phone number. <br/>" +
+                        "3. Get a boy's number at Sausage.<br/>" +
                         "4. Get as many creampies as you can!";
                     nav.t({
                         type: "zimg",
@@ -1629,6 +1734,16 @@ room9999.btnclick = function (name) {
                 break;
             case "phone_rel_prev":
                 phone.changeCharacterPage(-18);
+                break;
+            case "phone_rel_sort_alpha":
+                gv.set("sortOrder", "alpha");
+                phone.charPointer = 0;
+                phone.characters();
+                break;
+            case "phone_rel_sort_importance":
+                gv.set("sortOrder", "importance");
+                phone.charPointer = 0;
+                phone.characters();
                 break;
             case "phone_settings":
                 phone.settings();

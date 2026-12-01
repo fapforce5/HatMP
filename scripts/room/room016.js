@@ -226,7 +226,7 @@ room16.main = function () {
             });
         }
         if (thisMomRoomID.roomID === 26 && thisSisterRoomID.roomID === 26) {
-            if (sc.getMission("lola", "*cumdump")) {
+            if (sc.getMission("lola", "*cumdump").inProgress) {
                 btnList.push({
                     "type": "btn",
                     "name": "living",

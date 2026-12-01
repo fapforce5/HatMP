@@ -54,6 +54,7 @@ room321.main = function () {
                 nav.bg("321_whorechat/w1_0.jpg"); 
                 g.internal.maxviews = 500;
                 sc.completeMissionTask("janice", "femdom", 3);
+                sc.completeMissionTask("janice", "webcam", 4);
                 chat(8, 321);
                 break;
             case 4:

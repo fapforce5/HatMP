@@ -683,6 +683,7 @@ room501.chatcatch = function (callback) {
             break;
         case "cheat":
             sc.modLevel("zoey", 100, 5);
+            sc.completeMissionTask("zoey", "friends", 5);
             sc.completeMission("zoey", "friends");
             sc.startMission("zoey", "cheating");
             daily.set("zoey");
@@ -690,6 +691,7 @@ room501.chatcatch = function (callback) {
             break;
         case "cheat2":
             sc.modLevel("zoey", 20, 5);
+            sc.completeMissionTask("zoey", "friends", 5);
             sc.completeMission("zoey", "friends");
             sc.startMission("zoey", "cheating");
             daily.set("zoey");
@@ -829,6 +831,7 @@ room501.chatcatch = function (callback) {
         case "zoeyDestroy":
             sc.completeMission("zoey", "friends", false);
             sc.startMission("zoey", "xfriends");
+            sc.completeMissionTask("zoey", "xfriends", 0);
             daily.set("zoey");
             char.addtime(37);
             char.room(0);

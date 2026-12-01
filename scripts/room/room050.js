@@ -58,7 +58,7 @@ room50.main = function () {
 room50.btnclick = function (name) {
     switch (name) {
         case "doorman":
-           if (sc.getMission("treyvon", "doorman").inProgress && cl.appearance() > 0)
+           if (sc.getMission("treyvon", "doorman").startedOrComplete && cl.appearance() > 0)
                 chat(10, 50);
             else
                 chat(0, 50);
@@ -78,6 +78,7 @@ room50.chatcatch = function (callback) {
             sc.show("treyvon");
             sc.startMission("treyvon", "doorman");
             sc.completeMissionTask("treyvon", "doorman", 0, true);
+            sc.completeMission("treyvon", "doorman", true);
             char.room(51);
             break;
         case "gohome":

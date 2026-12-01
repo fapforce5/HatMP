@@ -95,6 +95,12 @@ room186.chatcatch = function (callback) {
             char.room(186);
             break;
         case "showEnd":
+            if (sc.getMissionTask("black", "talent", 1).notStarted)
+                sc.startMissionTask("black", "talent", 1);
+            else {
+                sc.completeMissionTask("black", "talent", 1);
+                sc.completeMission("black", "talent", true);
+            }
             levels.mod("fame", 100);
             char.settime(23, 50);
             char.addtime(17);

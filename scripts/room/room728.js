@@ -316,6 +316,7 @@ room728.chatcatch = function (callback) {
             break;
         case "leaveLove":
             sc.startMission("river", "*gf");
+            sc.completeMissionTask("river", "*gf", 0);
             char.addtime(90);
             char.room(0);
             break;

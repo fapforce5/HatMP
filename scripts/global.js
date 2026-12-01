@@ -10,7 +10,7 @@ g.roomAdd = new Array();
 g.saveState = null;
 g.startDate = new Date(2012, 0, 1, 0, 0, 0, 0);
 g.version = 28.2;
-g.versionText = "0.28.2 - OCT 2026";
+g.versionText = "0.28.4 - DEC 2026";
 g.newLoad = true;
 g.back = false;
 g.altview = false;
@@ -200,8 +200,8 @@ g.rooms = [
     { roomID: 10, name: "My Room", image: "10_mainchar/10_bedroom.png", nightImage: "10_mainchar/10_bedroomNight.png", houseID: 16, btn: "roomBtn_10.png" },
     { roomID: 11, name: "2nd Floor", image: "11_hallway/11_hallway.jpg", nightImage: "11_hallway/11_hallwayNight.jpg", houseID: 16, btn: "roomBtn_11.png" },
     { roomID: 12, name: "Bathroom", image: "12_bathroom/12_bathroom.png", nightImage: "12_bathroom/12_bathroom.png", houseID: 16, btn: "roomBtn_12.png" },
-    { roomID: 13, name: "Girl's Room", image: "13_sisterRoom/room.jpg", nightImage: "13_sisterRoom/roomNight.jpg", houseID: 16, btn: "roomBtn_13.png" },
-    { roomID: 14, name: "Master Bedroom", image: "14_motherRoom/14_motherRoom.jpg", nightImage: "14_motherRoom/14_motherRoomNight.jpg", houseID: 16, btn: "roomBtn_14.png" },
+    { roomID: 13, name: "#el# Room", image: "13_sisterRoom/room.jpg", nightImage: "13_sisterRoom/roomNight.jpg", houseID: 16, btn: "roomBtn_13.png" },
+    { roomID: 14, name: "#landlord#'s Bedroom", image: "14_motherRoom/14_motherRoom.jpg", nightImage: "14_motherRoom/14_motherRoomNight.jpg", houseID: 16, btn: "roomBtn_14.png" },
     { roomID: 15, name: "Kitchen", image: "15_kitchen/day.jpg", nightImage: "15_kitchen/night.jpg", houseID: 16, btn: "roomBtn_15.png" },
     { roomID: 16, name: "1st Floor", image: "16_livingRoom/16_downStairs.jpg", nightImage: "16_livingRoom/16_downStairsNight.jpg", houseID: 16, btn: "roomBtn_16.png" },
     { roomID: 17, name: "Master Closet", image: "17_motherCloset/017_motherCloset.jpg", nightImage: "17_motherCloset/017_motherCloset.jpg", houseID: 16, btn: "roomBtn_17.png" },
@@ -217,28 +217,28 @@ g.rooms = [
     { roomID: 27, name: "Mirror", image: "12_bathroom/012_brushTeeth.jpg", nightImage: "12_bathroom/012_brushTeeth.jpg", houseID: 16, btn: "roomBtn_25.png" },
     { roomID: 28, name: "Sleep", image: "28_transformation/sleep.jpg", nightImage: "28_transformation/sleep.jpg", houseID: 16, btn: "roomBtn_25.png" },
     { roomID: 29, name: "Back yard", image: "29_backyard/bg.jpg", nightImage: "29_backyard/night.jpg", houseID: 29, btn: "roomBtn_29.png" },
-    { roomID: 30, name: "Girl's Room Peak", image: "30_peek/bg.jpg", nightImage: "30_peek/bgnight.jpg", houseID: 29, btn: "roomBtn_29.png" },
-    { roomID: 31, name: "Lola's Puter", image: "31_puter/bg.jpg", nightImage: "31_puter/bg.jpg", houseID: 16, btn: "roomBtn_31.png" },
-    { roomID: 32, name: "Girl's Room", image: "13_sisterRoom/room.jpg", nightImage: "13_sisterRoom/roomNight.jpg", houseID: 16, btn: "roomBtn_13.png" },
+    { roomID: 30, name: "#el# Room Peek", image: "30_peek/bg.jpg", nightImage: "30_peek/bgnight.jpg", houseID: 29, btn: "roomBtn_29.png" },
+    { roomID: 31, name: "#lola#'s Puter", image: "31_puter/bg.jpg", nightImage: "31_puter/bg.jpg", houseID: 16, btn: "roomBtn_31.png" },
+    { roomID: 32, name: "#el# Room", image: "13_sisterRoom/room.jpg", nightImage: "13_sisterRoom/roomNight.jpg", houseID: 16, btn: "roomBtn_13.png" },
 
-    { roomID: 40, name: "Auto Repair", image: "31_puter/bg.jpg", nightImage: "31_puter/bg.jpg", houseID: 40, btn: "roomBtn_10.png" },
-    { roomID: 41, name: "Auto Repair", image: "41_garage/bg.jpg", nightImage: "41_garage/bg.jpg", houseID: 40, btn: "roomBtn_10.png" },
+    { roomID: 40, name: "#bigguy#'s Garage", image: "31_puter/bg.jpg", nightImage: "31_puter/bg.jpg", houseID: 40, btn: "roomBtn_10.png" },
+    { roomID: 41, name: "#bigguy#'s Garage", image: "41_garage/bg.jpg", nightImage: "41_garage/bg.jpg", houseID: 40, btn: "roomBtn_10.png" },
 
     { roomID: 49, name: "Train", image: "49_train/bg.webp", nightImage: "49_train/night.webp", houseID: 40, btn: "roomBtn_10.png" },
 
     { roomID: 50, name: "Lobby", image: "50_lobby/50_lobby.jpg", nightImage: "50_lobby/50_lobbynight.jpg", houseID: 50, btn: "roomBtn_50.png" },
-    { roomID: 51, name: "Tif's Living Room", image: "51_livingRoom/livingroom.jpg", nightImage: "51_livingRoom/livingroom.jpg", houseID: 50, btn: "roomBtn_51.png" },
+    { roomID: 51, name: "#tiffany#'s Living Room", image: "51_livingRoom/livingroom.jpg", nightImage: "51_livingRoom/livingroom.jpg", houseID: 50, btn: "roomBtn_51.png" },
     { roomID: 52, name: "Girly Room", image: "52_myroom/52_myroom.jpg", nightImage: "52_myroom/52_myroom_night.jpg", houseID: 50, btn: "roomBtn_52.png" },
-    { roomID: 53, name: "Candy's Room", image: "53_candy/bg.jpg", nightImage: "53_candy/bg.jpg", houseID: 50, btn: "roomBtn_53.png" },
-    { roomID: 54, name: "Tiffany's Room", image: "54_tif/tif.jpg", nightImage: "54_tif/tifNight.jpg", houseID: 50, btn: "roomBtn_54.png" },
-    { roomID: 55, name: "Tif's Hallway", image: "55_hallway/hallway.jpg", nightImage: "55_hallway/hallway.jpg", houseID: 50, btn: "roomBtn_55.png" },
-    { roomID: 56, name: "Tif's Bathroom", image: "56_bathroom/bathroom.jpg", nightImage: "56_bathroom/bathroom.jpg", houseID: 50, btn: "roomBtn_56.png" },
+    { roomID: 53, name: "#candy#'s Room", image: "53_candy/bg.jpg", nightImage: "53_candy/bg.jpg", houseID: 50, btn: "roomBtn_53.png" },
+    { roomID: 54, name: "#tiffany#'s Room", image: "54_tif/tif.jpg", nightImage: "54_tif/tifNight.jpg", houseID: 50, btn: "roomBtn_54.png" },
+    { roomID: 55, name: "#tiffany#'s Hallway", image: "55_hallway/hallway.jpg", nightImage: "55_hallway/hallway.jpg", houseID: 50, btn: "roomBtn_55.png" },
+    { roomID: 56, name: "#tiffany#'s Bathroom", image: "56_bathroom/bathroom.jpg", nightImage: "56_bathroom/bathroom.jpg", houseID: 50, btn: "roomBtn_56.png" },
     { roomID: 57, name: "Pussy Palace", image: "57_pussyPalace/bg.jpg", nightImage: "57_pussyPalace/bg.jpg", houseID: 50, btn: "roomBtn_57.png" },
     { roomID: 58, name: "Cam Whore", image: "58_camwhore/bg.jpg", nightImage: "58_camwhore/bg.jpg", houseID: 50, btn: "roomBtn_58.png" },
 
-    { roomID: 75, name: "Bimbo's House", image: "75_bimbo/house.jpg", nightImage: "75_bimbo/houseNight.jpg", houseID: 75, btn: "roomBtn_75.png" },
-    { roomID: 76, name: "Bimbo's Room", image: "76_bimboRoom/room.jpg", nightImage: "76_bimboRoom/roomNight.jpg", houseID: 75, btn: "roomBtn_76.png" },
-    { roomID: 77, name: "Bimbo's Living Room", image: "77_bimboLiving/livingRoom.jpg", nightImage: "77_bimboLiving/livingRoomNight.jpg", houseID: 75, btn: "roomBtn_76.png" },
+    { roomID: 75, name: "#bimbo#'s House", image: "75_bimbo/house.jpg", nightImage: "75_bimbo/houseNight.jpg", houseID: 75, btn: "roomBtn_75.png" },
+    { roomID: 76, name: "#bimbo#'s Room", image: "76_bimboRoom/room.jpg", nightImage: "76_bimboRoom/roomNight.jpg", houseID: 75, btn: "roomBtn_76.png" },
+    { roomID: 77, name: "#bimbo#'s Living Room", image: "77_bimboLiving/livingRoom.jpg", nightImage: "77_bimboLiving/livingRoomNight.jpg", houseID: 75, btn: "roomBtn_76.png" },
     { roomID: 78, name: "Laundry Room", image: "78_bimbolaundry/bg.jpg", nightImage: "78_bimbolaundry/bg.jpg", houseID: 75, btn: "roomBtn_78.png" },
 
     { roomID: 100, name: "Construction Entrance", image: "100_construction/100_site.jpg", nightImage: "100_construction/100_bg_night.jpg", houseID: 100, btn: "roomBtn_100.png" },
@@ -246,7 +246,7 @@ g.rooms = [
     { roomID: 102, name: "Boss's Office", image: "102_constBoss/102_boss.jpg", nightImage: "102_constBoss/102_boss.jpg", houseID: 100, btn: "roomBtn_102.png" },
     { roomID: 103, name: "Work", image: "103_constSite/103_sweep.jpg", nightImage: "103_constSite/103_sweepnight.jpg", houseID: 100, btn: "roomBtn_103.png" },
 
-    { roomID: 125, name: "Jimmy's House", image: "125_poker/basement.jpg", nightImage: "125_poker/basement_night.jpg", houseID: 125, btn: "roomBtn_125.png" },
+    { roomID: 125, name: "Kei's House", image: "125_poker/basement.jpg", nightImage: "125_poker/basement_night.jpg", houseID: 125, btn: "roomBtn_125.png" },
 
     { roomID: 150, name: "Jones Home", image: "150_jones/day.jpg", nightImage: "150_jones/night.jpg", houseID: 150, btn: "roomBtn_150.png" },
     { roomID: 151, name: "Jones Ent", image: "151_jones/bg.jpg", nightImage: "151_jones/bg.jpg", houseID: 150, btn: "roomBtn_151.png" },
@@ -264,7 +264,7 @@ g.rooms = [
     { roomID: 176, name: "Oral", image: "176_oral/oral0.jpg", nightImage: "176_oral/oral0.jpg", houseID: 203, btn: "roomBtn_200.png" },
     { roomID: 177, name: "Chastity", image: "177_chastity/bg.jpg", nightImage: "177_chastity/bg.jpg", houseID: 203, btn: "roomBtn_200.png" },
     { roomID: 178, name: "Cum", image: "177_chastity/bg.jpg", nightImage: "177_chastity/bg.jpg", houseID: 203, btn: "roomBtn_200.png" },
-    { roomID: 180, name: "Feminity", image: "180_ballroom/bg.jpg", nightImage: "180_ballroom/bg.jpg", houseID: 203, btn: "roomBtn_200.png" },
+    { roomID: 180, name: "Femininity", image: "180_ballroom/bg.jpg", nightImage: "180_ballroom/bg.jpg", houseID: 203, btn: "roomBtn_200.png" },
     { roomID: 181, name: "Black Room", image: "181_black/bg.jpg", nightImage: "181_black/bg.jpg", houseID: 203, btn: "roomBtn_208.png" },
     { roomID: 182, name: "Test 1", image: "181_black/bg.jpg", nightImage: "181_black/bg.jpg", houseID: 203, btn: "roomBtn_208.png" },
 
@@ -325,16 +325,16 @@ g.rooms = [
     { roomID: 310, name: "Second Floor", image: "310_secondfloor/bg.jpg", nightImage: "310_secondfloor/bg.jpg", houseID: 300, btn: "roomBtn_303.png" },
     { roomID: 314, name: "Third Floor", image: "314_thirdFloor/bg.jpg", nightImage: "314_thirdFloor/bg.jpg", houseID: 300, btn: "roomBtn_303.png" },
 
-    { roomID: 315, name: "GF's House", image: "315_girlfriend/bg.jpg", nightImage: "315_girlfriend/bg_night.jpg", houseID: 300, btn: "roomBtn_315.png" },
-    { roomID: 316, name: "GF's Living Room", image: "316_livingroom/bg.jpg", nightImage: "316_livingroom/bg.jpg", houseID: 300, btn: "roomBtn_316.png" },
-    { roomID: 317, name: "GF's Kitchen", image: "317_janiceKitchen/kitchen.jpg", nightImage: "317_janiceKitchen/kitchen.jpg", houseID: 300, btn: "roomBtn_317.png" },
-    { roomID: 318, name: "GF's Bedroom", image: "318_janiceBedroom/bg.jpg", nightImage: "318_janiceBedroom/bg.jpg", houseID: 300, btn: "roomBtn_318.png" },
-    { roomID: 319, name: "GF's Backyard", image: "319_backyard/bg.jpg", nightImage: "319_backyard/bgnight.jpg", houseID: 300, btn: "roomBtn_319.png" },
-    { roomID: 320, name: "GF's Bathroom", image: "320_bathroom/bg.jpg", nightImage: "320_bathroom/bgnight.jpg", houseID: 300, btn: "roomBtn_320.png" },
-    { roomID: 321, name: "GF's Webcam", image: "321_whorechat/bg.jpg", nightImage: "321_whorechat/bg.jpg", houseID: 300, btn: "roomBtn_316.png" },
-    { roomID: 322, name: "GF's Living Room", image: "316_livingroom/bg.jpg", nightImage: "316_livingroom/bg.jpg", houseID: 300, btn: "roomBtn_316.png" },
-    { roomID: 323, name: "GF's Living Room", image: "316_livingroom/bg.jpg", nightImage: "316_livingroom/bg.jpg", houseID: 300, btn: "roomBtn_316.png" },
-    { roomID: 324, name: "GF's Living Room", image: "316_livingroom/bg.jpg", nightImage: "316_livingroom/bg.jpg", houseID: 300, btn: "roomBtn_316.png" },
+    { roomID: 315, name: "#janice#'s House", image: "315_girlfriend/bg.jpg", nightImage: "315_girlfriend/bg_night.jpg", houseID: 300, btn: "roomBtn_315.png" },
+    { roomID: 316, name: "#janice#'s Living Room", image: "316_livingroom/bg.jpg", nightImage: "316_livingroom/bg.jpg", houseID: 300, btn: "roomBtn_316.png" },
+    { roomID: 317, name: "#janice#'s Kitchen", image: "317_janiceKitchen/kitchen.jpg", nightImage: "317_janiceKitchen/kitchen.jpg", houseID: 300, btn: "roomBtn_317.png" },
+    { roomID: 318, name: "#janice#'s Bedroom", image: "318_janiceBedroom/bg.jpg", nightImage: "318_janiceBedroom/bg.jpg", houseID: 300, btn: "roomBtn_318.png" },
+    { roomID: 319, name: "#janice#'s Backyard", image: "319_backyard/bg.jpg", nightImage: "319_backyard/bgnight.jpg", houseID: 300, btn: "roomBtn_319.png" },
+    { roomID: 320, name: "#janice#'s Bathroom", image: "320_bathroom/bg.jpg", nightImage: "320_bathroom/bgnight.jpg", houseID: 300, btn: "roomBtn_320.png" },
+    { roomID: 321, name: "#janice#'s Webcam", image: "321_whorechat/bg.jpg", nightImage: "321_whorechat/bg.jpg", houseID: 300, btn: "roomBtn_316.png" },
+    { roomID: 322, name: "#janice#'s Living Room", image: "316_livingroom/bg.jpg", nightImage: "316_livingroom/bg.jpg", houseID: 300, btn: "roomBtn_316.png" },
+    { roomID: 323, name: "#janice#'s Living Room", image: "316_livingroom/bg.jpg", nightImage: "316_livingroom/bg.jpg", houseID: 300, btn: "roomBtn_316.png" },
+    { roomID: 324, name: "#janice#'s Living Room", image: "316_livingroom/bg.jpg", nightImage: "316_livingroom/bg.jpg", houseID: 300, btn: "roomBtn_316.png" },
 
     { roomID: 325, name: "Farm", image: "325_farm/bg.jpg", nightImage: "325_farm/bg_night.jpg", houseID: 325, btn: "roomBtn_325.png" },
     { roomID: 326, name: "Stable", image: "326_stable/bg1.jpg", nightImage: "326_stable/bg1.jpg", houseID: 325, btn: "roomBtn_326.png" },
@@ -388,16 +388,16 @@ g.rooms = [
     { roomID: 488, name: "Morgan's Cabin", image: "488_cabin/bg.webp", nightImage: "488_cabin/bg_n.webp", houseID: 480, btn: "roomBtn_483.png" },
     { roomID: 489, name: "Fast travel", image: "488_cabin/bg.webp", nightImage: "488_cabin/bg_n.webp", houseID: 480, btn: "roomBtn_483.png" },
 
-    { roomID: 500, name: "Zoey's House", image: "500_jada/500_zoeyHouseDay.jpg", nightImage: "500_jada/500_zoeyHouseNight.jpg", houseID: 500, btn: "roomBtn_500.png" },
-    { roomID: 501, name: "Zoey's Living Room", image: "501_jadaGame/501_game.jpg", nightImage: "501_jadaGame/501_game.jpg", houseID: 500, btn: "roomBtn_501.png" },
-    { roomID: 502, name: "Zoey's Bedroom", image: "502_bedroom/bedroom.jpg", nightImage: "502_bedroom/bedroomnight.jpg", houseID: 500, btn: "roomBtn_501.png" },
-    { roomID: 503, name: "Zoey's Bathroom", image: "503_bathroom/bathroom.jpg", nightImage: "503_bathroom/bathroom.jpg", houseID: 500, btn: "roomBtn_503.png" },
+    { roomID: 500, name: "#zoey#'s House", image: "500_jada/500_zoeyHouseDay.jpg", nightImage: "500_jada/500_zoeyHouseNight.jpg", houseID: 500, btn: "roomBtn_500.png" },
+    { roomID: 501, name: "#zoey#'s Living Room", image: "501_jadaGame/501_game.jpg", nightImage: "501_jadaGame/501_game.jpg", houseID: 500, btn: "roomBtn_501.png" },
+    { roomID: 502, name: "#zoey#'s Bedroom", image: "502_bedroom/bedroom.jpg", nightImage: "502_bedroom/bedroomnight.jpg", houseID: 500, btn: "roomBtn_501.png" },
+    { roomID: 503, name: "#zoey#'s Bathroom", image: "503_bathroom/bathroom.jpg", nightImage: "503_bathroom/bathroom.jpg", houseID: 500, btn: "roomBtn_503.png" },
 
     { roomID: 525, name: "Caravaggio", image: "525_entrance/bg.jpg", nightImage: "525_entrance/bgNight.jpg", houseID: 525, btn: "roomBtn_500.png" },
     { roomID: 526, name: "Caravaggio", image: "526_bar/bg.jpg", nightImage: "526_bar/bg.jpg", houseID: 525, btn: "roomBtn_526.png" },
     { roomID: 527, name: "Caravaggio Toilet", image: "527_bathroom/bg.jpg", nightImage: "527_bathroom/bg.jpg", houseID: 525, btn: "roomBtn_527.png" },
 
-    { roomID: 550, name: "Gym Front Desm", image: "550_gymFront/entrance.jpg", nightImage: "550_gymFront/entrance.jpg", houseID: 550, btn: "roomBtn_550.png" },
+    { roomID: 550, name: "Gym Front Desk", image: "550_gymFront/entrance.jpg", nightImage: "550_gymFront/entrance.jpg", houseID: 550, btn: "roomBtn_550.png" },
     { roomID: 551, name: "Gym", image: "551_gymInside/551_gym.jpg", nightImage: "551_gymInside/551_gym.jpg", houseID: 550, btn: "roomBtn_551.png" },
     { roomID: 552, name: "Boys Locker", image: "552_boy/lockeroom.jpg", nightImage: "552_boy/lockeroom.jpg", houseID: 550, btn: "roomBtn_552.png" },
     { roomID: 553, name: "Girls Locker", image: "553_girl/553_girl.jpg", nightImage: "553_girl/553_girl.jpg", houseID: 550, btn: "roomBtn_553.png" },
@@ -443,11 +443,11 @@ g.rooms = [
     { roomID: 775, name: "Church", image: "775_church/boy.jpg", nightImage: "775_church/boy.jpg", houseID: 775, btn: "roomBtn_10.png" },
     { roomID: 776, name: "Church", image: "776_church/bg.webp", nightImage: "776_church/bg.webp", houseID: 775, btn: "roomBtn_10.png" },
 
-    { roomID: 800, name: "R House", image: "800_ralph/bg.jpg", nightImage: "800_ralph/bg_night.jpg", houseID: 800, btn: "roomBtn_800.png" },
-    { roomID: 801, name: "R Living Room", image: "801_ralphlivingroom/bg.webp", nightImage: "801_ralphlivingroom/bg.webp", houseID: 800, btn: "roomBtn_801.png" },
-    { roomID: 802, name: "R Bedroom", image: "802_ralphbedroom/bg.webp", nightImage: "802_ralphbedroom/bg.webp", houseID: 800, btn: "roomBtn_802.png" },
-    { roomID: 803, name: "R Parents", image: "803_parentbedroom/bg.webp", nightImage: "803_parentbedroom/bg.webp", houseID: 800, btn: "roomBtn_803.png" },
-    { roomID: 804, name: "R Kitchen", image: "804_kitchen/bg.webp", nightImage: "804_kitchen/bg.webp", houseID: 800, btn: "roomBtn_804.png" },
+    { roomID: 800, name: "#ralph#'s House", image: "800_ralph/bg.jpg", nightImage: "800_ralph/bg_night.jpg", houseID: 800, btn: "roomBtn_800.png" },
+    { roomID: 801, name: "#ralph#'s Living Room", image: "801_ralphlivingroom/bg.webp", nightImage: "801_ralphlivingroom/bg.webp", houseID: 800, btn: "roomBtn_801.png" },
+    { roomID: 802, name: "#ralph#'s Bedroom", image: "802_ralphbedroom/bg.webp", nightImage: "802_ralphbedroom/bg.webp", houseID: 800, btn: "roomBtn_802.png" },
+    { roomID: 803, name: "#ralph#'s Parents", image: "803_parentbedroom/bg.webp", nightImage: "803_parentbedroom/bg.webp", houseID: 800, btn: "roomBtn_803.png" },
+    { roomID: 804, name: "#ralph#'s Kitchen", image: "804_kitchen/bg.webp", nightImage: "804_kitchen/bg.webp", houseID: 800, btn: "roomBtn_804.png" },
 
     { roomID: 825, name: "Dirty Lot", image: "825_lot/bg.jpg", nightImage: "825_lot/bg_night.jpg", houseID: 825, btn: "roomBtn_825.png" },
 
@@ -468,7 +468,7 @@ g.rooms = [
     { roomID: 950, name: "Cell", image: "950_cell/cell.jpg", nightImage: "950_cell/cell.jpg", houseID: 950, btn: "bg.jpg" },
     { roomID: 951, name: "Box", image: "951_box/box.jpg", nightImage: "951_box/box.jpg", houseID: 950, btn: "bg.jpg" },
     { roomID: 952, name: "Hallway", image: "952_hallway/hallway.jpg", nightImage: "952_hallway/hallway.jpg", houseID: 950, btn: "bg.jpg" },
-    { roomID: 953, name: "Chaple", image: "953_chaple/bg.jpg", nightImage: "953_chaple/bg.jpg", houseID: 950, btn: "roomBtn_953.png" },
+    { roomID: 953, name: "Chapel", image: "953_chaple/bg.jpg", nightImage: "953_chaple/bg.jpg", houseID: 950, btn: "roomBtn_953.png" },
     { roomID: 954, name: "Torture Room", image: "954_torture/bg.jpg", nightImage: "954_torture/bg.jpg", houseID: 950, btn: "bg.jpg" },
     { roomID: 955, name: "Cum Donation", image: "954_torture/bg.jpg", nightImage: "954_torture/bg.jpg", houseID: 950, btn: "bg.jpg" },
     { roomID: 956, name: "Science", image: "956_science/bg.webp", nightImage: "956_science/bg.webp", houseID: 950, btn: "bg.jpg" },
@@ -493,20 +493,20 @@ g.roomMapInit = function () {
     g.roomMap = [
         { roomID: 16, display: "My House", access: true, darkAccess: true, left: 1425, top: 399, width: 102, height: 146, img: "map/10.png", night: "map/10_night.png", map: 1 },
         { roomID: 29, display: "Back Yard", access: true, darkAccess: true, left: 1353, top: 393, width: 70, height: 158, img: "map/29.png", night: "map/29_night.png", map: 1 },
-        { roomID: 41, display: "Dick's Garage", access: true, darkAccess: false, left: 318, top: 518, width: 118, height: 104, img: "map/40.png", night: "map/40_night.png", map: 3 },
+        { roomID: 41, display: "#bigguy#'s Garage", access: true, darkAccess: false, left: 318, top: 518, width: 118, height: 104, img: "map/40.png", night: "map/40_night.png", map: 3 },
         { roomID: 48, display: "Train", access: true, darkAccess: true, left: 438, top: 828, width: 373, height: 200, img: "map/48.png", night: "map/48_night.png", map: 3 },
         { roomID: 49, display: "Train", access: true, darkAccess: true, left: 744, top: 802, width: 373, height: 200, img: "map/49.png", night: "map/49_night.png", map: 0 },
-        { roomID: 50, display: "Tif's Place", access: true, darkAccess: true, left: 1665, top: 559, width: 218, height: 319, img: "map/50.png", night: "map/50_night.png", map: 1 },
-        { roomID: 75, display: "Bimbo's Place", access: true, darkAccess: true, left: 895, top: 407, width: 102, height: 122, img: "map/75.png", night: "map/75_night.png", map: 1 },
+        { roomID: 50, display: "#tiffany#'s Place", access: true, darkAccess: true, left: 1665, top: 559, width: 218, height: 319, img: "map/50.png", night: "map/50_night.png", map: 1 },
+        { roomID: 75, display: "#bimbo#'s Place", access: true, darkAccess: true, left: 895, top: 407, width: 102, height: 122, img: "map/75.png", night: "map/75_night.png", map: 1 },
         { roomID: 100, display: "Construction", access: false, darkAccess: false, left: 1458, top: 0, width: 323, height: 282, img: "map/100.png", night: "map/100_night.png", map: 2 },
-        { roomID: 125, display: "Jimmy's", access: true, darkAccess: true, left: 714, top: 435, width: 60, height: 97, img: "map/125.png", night: "map/125_night.png", map: 1 },
+        { roomID: 125, display: "Kei's", access: true, darkAccess: true, left: 714, top: 435, width: 60, height: 97, img: "map/125.png", night: "map/125_night.png", map: 1 },
         { roomID: 150, display: "Mr. Jones", access: false, darkAccess: false, left: 1643, top: 20, width: 222, height: 211, img: "map/150.png", night: "map/150_night.png", map: 1 },
         { roomID: 203, display: "Missy's", access: true, darkAccess: true, left: 1456, top: 263, width: 207, height: 340, img: "map/203.png", night: "map/203_night.png", map: 2 },
         { roomID: 225, display: "Alley", access: true, darkAccess: true, left: 765, top: 760, width: 78, height: 190, img: "map/225.png", night: "map/225_night.png", map: 2 },
         { roomID: 250, display: "Naked Beaver Diner", access: true, darkAccess: true, left: 528, top: 8, width: 234, height: 277, img: "map/250.png", night: "map/250_night.png", map: 1 },
         { roomID: 300, display: "Apartment", access: true, darkAccess: true, left: 836, top: 662, width: 303, height: 309, img: "map/300.png", night: "map/300_night.png", map: 2 },
 
-        { roomID: 315, display: "GF's House", access: true, darkAccess: true, left: 1144, top: 399, width: 135, height: 113, img: "map/2003.png", night: "map/2003_night.png", map: 1 },
+        { roomID: 315, display: "#janice#'s House", access: true, darkAccess: true, left: 1144, top: 399, width: 135, height: 113, img: "map/2003.png", night: "map/2003_night.png", map: 1 },
         //{ roomID: 315, display: "GF's House", access: true, darkAccess: true, left: 222, top: 431, width: 173, height: 145, img: "map/315.png", night: "map/315_night.png", map: 1 },
 
         { roomID: 325, display: "Farm", access: true, darkAccess: true, left: 646, top: 419, width: 351, height: 195, img: "map/325.png", night: "map/325_night.png", map: 0 },
@@ -520,7 +520,7 @@ g.roomMapInit = function () {
         { roomID: 408, display: "Stormy's", access: true, darkAccess: true, left: 1056, top: 31, width: 316, height: 282, img: "map/408.png", night: "map/408_night.png", map: 1 },
         { roomID: 450, display: "Park", access: true, darkAccess: true, left: 1378, top: 483, width: 196, height: 211, img: "map/450.png", night: "map/450_night.png", map: 0 },
         { roomID: 489, display: "Cave", access: false, darkAccess: false, left: 1270, top: 446, width: 74, height: 62, img: "map/489.png", night: "map/489_night.png", map: 0 },
-        { roomID: 500, display: "Zoey's", access: true, darkAccess: true, left: 781, top: 51, width: 197, height: 142, img: "map/500.png", night: "map/500_night.png", map: 1 },
+        { roomID: 500, display: "#zoey#'s", access: true, darkAccess: true, left: 781, top: 51, width: 197, height: 142, img: "map/500.png", night: "map/500_night.png", map: 1 },
         { roomID: 525, display: "Zoey's Bar", access: false, darkAccess: true, left: 587, top: 389, width: 152, height: 276, img: "map/525.png", night: "map/525_night.png", map: 3 },
         { roomID: 550, display: "Gym", access: true, darkAccess: false, left: 1072, top: 370, width: 238, height: 179, img: "map/550.png", night: "map/550_night.png", map: 2 },
         { roomID: 575, display: "Sausage", access: true, darkAccess: true, left: 1160, top: 669, width: 155, height: 301, img: "map/575.png", night: "map/575_night.png", map: 2 },
@@ -533,7 +533,7 @@ g.roomMapInit = function () {
         { roomID: 725, display: "Discotheque", access: false, darkAccess: true, left: 531, top: 688, width: 206, height: 194, img: "map/725.png", night: "map/725_night.png", map: 2 },
         { roomID: 750, display: "Homeless Camp", access: true, darkAccess: true, left: 1663, top: 391, width: 162, height: 208, img: "map/750.png", night: "map/750_night.png", map: 2 },
         { roomID: 776, display: "Church", access: true, darkAccess: true, left: 870, top: 0, width: 242, height: 201, img: "map/776.png", night: "map/776_night.png", map: 3 },
-        { roomID: 800, display: "Ralph's House", access: true, darkAccess: true, left: 1633, top: 414, width: 103, height: 137, img: "map/800.png", night: "map/800_night.png", map: 1 },
+        { roomID: 800, display: "#ralph#'s House", access: true, darkAccess: true, left: 1633, top: 414, width: 103, height: 137, img: "map/800.png", night: "map/800_night.png", map: 1 },
         { roomID: 825, display: "Dirty Lot", access: true, darkAccess: true, left: 1697, top: 737, width: 223, height: 233, img: "map/825.png", night: "map/825_night.png", map: 2 },
         { roomID: 875, display: "Football Field", access: true, darkAccess: true, left: 539, top: 683, width: 140, height: 258, img: "map/875.png", night: "map/875_night.png", map: 1 },
         { roomID: 900, display: "University", access: true, darkAccess: true, left: 879, top: 630, width: 225, height: 235, img: "map/900.png", night: "map/900_night.png", map: 1 },
@@ -593,6 +593,21 @@ g.setRatio = function () {
     var btnHeight = 620 * g.ratio;
     $('.char-container').css({ "width": btnWidth, "height": btnHeight });
     $('#char-bg').css({ "width": btnWidth, "height": btnHeight });
+    g.applyAlignment();
+};
+
+//Settings > Alignment: on windows wider than 16:9, "right" moves the game right by the width of the
+//left menu (300 game px) so the menu sits beside it instead of over it - or by less if there isn't
+//that much spare room. The left menu stays on the left. "left" is the original layout.
+g.applyAlignment = function () {
+    var align = (typeof gv !== "undefined" && gv.i("gameAlign") > -1) ? gv.get("gameAlign") : "left";
+    var spare = Math.max(0, Math.floor($(window).width() - 1920 * g.ratio));
+    g.offsetX = align === "right" ? Math.min(spare, Math.floor(300 * g.ratio)) : 0;
+    $('.room-full').css({
+        'transform': g.offsetX > 0 ? 'translateX(' + g.offsetX + 'px)' : '',
+        'width': g.offsetX > 0 ? Math.ceil(1920 * g.ratio) + 'px' : ''
+    });
+    $('.room-left').css('left', g.offsetX > 0 ? -g.offsetX + 'px' : '');
 };
 
 g.error = function (id, details) {

@@ -184,7 +184,7 @@ room8.btnclick = function (name) {
                         "top": 500 + (Math.floor(j / 10) * 155),
                         "width": 150,
                         "height": 150,
-                        "title": v.display,
+                        "title": sc.replace(v.display),
                         "image": "8_wardrobe/icons/" + v.img
                     }, 8);
                     j++;

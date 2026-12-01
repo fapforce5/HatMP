@@ -204,7 +204,10 @@ input[type=text]:disabled{
     display:block;
     width:100%;
     position:absolute;
-    top:.5vw;
+    /* centred on where a single line has always sat (.5vw + half a line), so a 2-line label moves up instead of down */
+    top:calc(.5vw + .43vw);
+    transform:translateY(-50%);
+    line-height:1.15;
     font-size:.75vw;
     color:#fff;
     font-weight:500;

@@ -522,7 +522,7 @@ inv.update = function (name, entry, count) {
 inv.use = function (name, count = 1) {
     for (var i = 0; i < inv.master.length; i++) {
         if (inv.master[i].name === name) {
-            if (inv.master[i].coun !== null) {
+            if (inv.master[i].count !== null) {
                 inv.master[i].count -= count;
                 if (inv.master[i].count < 1) {
                     inv.master[i].count = 0;
@@ -535,6 +535,56 @@ inv.use = function (name, count = 1) {
             break;
         }
     }
+};
+
+//Use one energy snack and apply its effect. Returns false if you have none.
+inv.useEnergy = function (name) {
+    if (inv.get(name).count < 1)
+        return false;
+    inv.use(name);
+    switch (name) {
+        case "acia":
+            gv.mod("energy", 15);
+            break;
+        case "soda":
+            gv.mod("energy", 50);
+            break;
+        case "hornyGoatWeed":
+            gv.mod("energy", 10);
+            gv.mod("arousal", 100);
+            gv.mod("cum", -2000);
+            cl.display();
+            break;
+        case "cumjar":
+            gv.mod("energy", 100);
+            levels.mod("xdress", 10);
+            levels.mod("cum", 25);
+            break;
+        case "pissjarboy":
+            levels.piss(true, false, false, "m");
+            break;
+        case "pissjargirl":
+            levels.piss(true, false, false, "f");
+            break;
+        case "dogcumjar":
+            gv.mod("energy", 150);
+            levels.mod("xdress", 10);
+            levels.mod("cum", 25);
+            break;
+        case "horsecumjar":
+            gv.mod("energy", 200);
+            levels.mod("xdress", 10);
+            levels.mod("cum", 25);
+            break;
+        case "pigcumjar":
+            gv.mod("energy", 300);
+            levels.mod("xdress", 10);
+            levels.mod("cum", 25);
+            break;
+        default:
+            console.log("UNK energy: " + name);
+    }
+    return true;
 };
 
 inv.backpackIcon = function () {
@@ -944,61 +994,12 @@ inv.createElements = function (showFilter = true) {
                     inv.close();
                     break;
                 case "e"://energy snack
-                    var eindex = inv.getIndex(thisName);
-                    if (inv.master[eindex].count > 0) {
-                        inv.master[eindex].count--;
-                        switch (thisName) {
-                            case "acia":
-                                gv.mod("energy", 15);
-                                break;
-                            case "soda":
-                                gv.mod("energy", 50);
-                                break;
-                            case "hornyGoatWeed":
-                                gv.mod("energy", 10);
-                                gv.mod("arousal", 100);
-                                gv.mod("cum", -2000) 
-                                cl.display();
-                                break;
-                            case "cumjar":
-                                gv.mod("energy", 100);
-                                levels.mod("xdress", 10);
-                                levels.mod("cum", 25);
-                                                                break;
-                            case "pissjarboy":
-                                levels.piss(true, false, false, "m");
-                                break;
-                            case "pissjargirl":
-                                levels.piss(true, false, false, "f");
-                                break;
-                            case "dogcumjar":
-                                gv.mod("energy", 150);
-                                levels.mod("xdress", 10);
-                                levels.mod("cum", 25);
-                                break;
-                            case "horsecumjar":
-                                gv.mod("energy", 200);
-                                levels.mod("xdress", 10);
-                                levels.mod("cum", 25);
-                                break;
-                            case "pigcumjar":
-                                gv.mod("energy", 300);
-                                levels.mod("xdress", 10);
-                                levels.mod("cum", 25);
-                                break;
-                            default:
-                                console.log("UNK energy: " + thisName);
-                        }
-
+                    if (inv.useEnergy(thisName)) {
+                        var eCount = inv.get(thisName).count;
                         $("#menu_displayInfo").html("Energy: " + gv.get("energy"));
-                        if (inv.master[eindex].count === 0)
+                        if (eCount === 0)
                             $("#menu_displayAction").hide();
-                        $("#menu_displayCost").html("Count: " + inv.master[eindex].count);
-
-                        if (inv.master[eindex].count < 1) {
-                            inv.master[eindex].count = 0;
-                            inv.master[eindex].entry = false;
-                        }
+                        $("#menu_displayCost").html("Count: " + eCount);
                     }
                     break;
                 case "f":
@@ -1021,7 +1022,7 @@ inv.createElements = function (showFilter = true) {
                             top: i * 38 + (150),
                             font: 26,
                             hex: missy.envelope[i].ach ? "#999999" : "#000000",
-                            text: (missy.envelope[i].ach ? "☑" : "☐") + ": " + charInfo.name + " @" + g.getRooms(missy.envelope[i].roomID).name
+                            text: (missy.envelope[i].ach ? "☑" : "☐") + ": " + charInfo.name + " @" + sc.replace(g.getRooms(missy.envelope[i].roomID).name)
                         }, 9999);
                         nav.button({
                             "type": "zimg",

@@ -1,6 +1,10 @@
 ﻿//Room name
 var room327 = {};
 room327.main = function () {
+    if (sc.getMissionTask("rachel", "milk", 0).complete && sc.getMissionTask("rachel", "milk", 1).notStarted) {
+        sc.completeMissionTask("rachel", "milk", 1);
+        sc.completeMission("rachel", "milk", true);
+    }
     var kinseyStep = sc.taskGetStep("kinsey", "milk");
     if (kinseyStep === 4) {
         g.internal = false;
@@ -170,6 +174,7 @@ room327.btnclick = function (name) {
                     break;
                 case 1:
                     sc.completeMissionTask("envy", "hucow", 1);
+                    sc.completeMission("envy", "hucow", true);
                     chat(30, 327);
                     break;
                 case 2:

@@ -92,16 +92,50 @@ quickFight.showInventoryMenu = function () {
     nav.killbutton("quickfightInventory");
     nav.killbutton("quickfightRun");
 
+    var fightItems = ["acia", "soda", "pissjarboy", "pissjargirl", "cumjar", "dogcumjar", "horsecumjar", "pigcumjar", "pocketsand"];
+
     for (var i = 0; i < inv.master.length; i++) {
-        if ((inv.master[i].type === "e" || inv.master[i].type === "i") && inv.master[i].count > 0) {
+        var item = inv.master[i];
+        if (fightItems.includes(item.name) && item.count > 0) {
+            var col = btnCounter % 2;               // 0 = left, 1 = right
+            var row = Math.floor(btnCounter / 2);
+            var left = col === 0 ? 540 : 980;
+            var top = 100 + (row * 125);
             nav.button({
                 "type": "btn",
                 "name": "quickfightinv_" + i,
-                "left": 760,
-                "top": 100 + (btnCounter * 125),
+                "left": left,
+                "top": top,
                 "width": 400,
                 "height": 100,
-                "image": "1002_quickfight/i_" + inv.master[i].name + ".png"
+                "image": "1002_quickfight/i_blank.png"
+            }, 1002);
+            nav.button({
+                "type": "clickthrough",
+                "name": "quickfightinv_icon_" + i,
+                "left": left + 10,
+                "top": top + 10,
+                "width": 80,
+                "height": 80,
+                "image": "../inv/" + item.image
+            }, 1002);
+            nav.t({
+                type: "clickthrough",
+                name: "quickfightinv_name_" + i,
+                left: left + 105,
+                top: top + 12,
+                font: 24,
+                hex: "#ffffff",
+                text: item.display + " x" + item.count
+            }, 1002);
+            nav.t({
+                type: "clickthrough",
+                name: "quickfightinv_effect_" + i,
+                left: left + 105,
+                top: top + 55,
+                font: 20,
+                hex: "#ffffff",
+                text: item.desc
             }, 1002);
             btnCounter++;
         }
@@ -110,7 +144,7 @@ quickFight.showInventoryMenu = function () {
         "type": "btn",
         "name": "quickfightGoBack",
         "left": 760,
-        "top": 100 + (btnCounter * 125),
+        "top": 100 + (Math.ceil(btnCounter / 2) * 125),
         "width": 400,
         "height": 100,
         "image": "1002_quickfight/goback.png"
@@ -454,31 +488,6 @@ room1002.btnclick = function (name) {
     if (name.startsWith("quickfightinv_")) {
         var invIndex = parseInt(name.replace("quickfightinv_", ""));
         switch (inv.master[invIndex].name) {
-            case "acia":
-                    inv.master[invIndex].count--;
-                    gv.mod("energy", 30);
-                    quickFight.setStats();
-                if (inv.master[invIndex].count > 0) {
-                    nav.killbutton("quickfightinv_acia");
-                }
-                break;
-            case "soda":
-                inv.master[invIndex].count--;
-                gv.mod("energy", 60);
-                levels.mod("fitness", -25);
-                quickFight.setStats();
-                if (inv.master[invIndex].count > 0) {
-                    nav.killbutton("quickfightinv_soda");
-                }
-                break;
-            case "cumjar":
-                inv.master[invIndex].count--;
-                gv.mod("energy", 100);
-                quickFight.setStats();
-                if (inv.master[invIndex].count > 0) {
-                    nav.killbutton("quickfightinv_cumjar");
-                }
-                break;
             case "smellingsalts":
                 if (!g.fight.smellingSalts) {
                     inv.master[invIndex].count--;
@@ -492,7 +501,7 @@ room1002.btnclick = function (name) {
                 break;
             case "pocketsand":
                 if (!g.fight.pocketSand) {
-                    inv.master[invIndex].count--;
+                    inv.use("pocketsand");
                     g.fight.fightLevel -= 30;
                     g.fight.pocketSand = true;
                     quickFight.setStats();
@@ -501,7 +510,14 @@ room1002.btnclick = function (name) {
                     g.popUpNotice("You can only use pocket sand once. ");
                 }
                 break;
+            default:
+                inv.useEnergy(inv.master[invIndex].name);
+                quickFight.setStats();
+                break;
         }
+        nav.killbuttonStartsWith("quickfightinv_");
+        nav.killbutton("quickfightGoBack");
+        quickFight.showInventoryMenu();
     }
     else {
         switch (name) {

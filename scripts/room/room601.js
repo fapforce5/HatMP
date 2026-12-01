@@ -779,9 +779,7 @@ room601.chatcatch = function (callback) {
         case "chrisPrivate0":
             nav.kill();
             nav.bg("601_dance/" + callback + ".webp");
-            if (sc.getMissionTask("tony", "strip", 2).notStarted) {
-                chat(19, 601);
-            }
+            chat(19, 601);
             break;
         case "chrisPrivate2":
             cl.c.panties = cl.c.bra = null;
@@ -813,6 +811,7 @@ room601.chatcatch = function (callback) {
             nav.bg("601_dance/chrisPrivate9.webp");
             break;
         case "chrisPrivateEnd":
+            sc.completeMissionTask("tony", "strip", 2);
             g.internal.money += 150;
             g.popUpNotice("You earned $150");
             invoker.invokeCurrent("btnclick", "mingle");

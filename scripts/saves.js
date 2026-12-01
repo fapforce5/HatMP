@@ -217,7 +217,7 @@ saves.currentRoomName = function () {
     var thisRoom = "Unknown";
     $.each(g.rooms, function (i, v) {
         if (v.roomID === g.roomID) {
-            thisRoom = v.name;
+            thisRoom = sc.replace(v.name);
             return false;
         }
     });

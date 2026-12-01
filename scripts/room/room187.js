@@ -11,6 +11,8 @@ room187.main = function () {
                 chat(7, 187);
             }
             else {
+                sc.completeMissionTask("martha", "sissy", 2);
+                sc.completeMission("martha", "sissy", true);
                 chat(1, 187);
             }
             break;

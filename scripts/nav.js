@@ -371,7 +371,7 @@ nav.buildnav = function (roomIDList, rebuild = false) {
         $.each(g.rooms, function (j, u) {
             if (u.roomID === roomIDList[i]) {
                 if ($('.room-changeRoomBtn[data-roomid="' + u.roomID + '"]').length === 0) {
-                    var line = '<div class="room-changeRoomBtn" data-roomid="' + u.roomID + '"><img src="./images/room/navBtn/' + u.btn + '" /><span>' + u.name + '</span></div>';
+                    var line = '<div class="room-changeRoomBtn" data-roomid="' + u.roomID + '"><img src="./images/room/navBtn/' + u.btn + '" /><span>' + sc.replace(u.name) + '</span></div>';
                     $('#room_footer').append(line);
                 }
                 return false;

@@ -197,6 +197,7 @@ room26.btnclick = function (name) {
             chat(101, 26);
             break;
         case "confess_bigguy":
+            sc.completeMissionTask("bigguy", "rent", 3);
             room26.closeLandlordOverlay();
             chat(106, 26);
             break;
